@@ -44,7 +44,9 @@ class PrintJobProcessor(
                 error = "cancelado"
             } catch (e: Exception) {
                 error = e.message ?: e.javaClass.simpleName
+                android.util.Log.e(TAG, "proceso falló: $error", e)
             }
+            android.util.Log.i(TAG, "job terminado ok=$ok error=$error")
             running.remove(key)
             onFinished(job, ok, error)
         }
@@ -55,15 +57,19 @@ class PrintJobProcessor(
     }
 
     private suspend fun process(job: PrintJob) {
+        android.util.Log.i(TAG, "procesando job ${job.id}: start()")
         if (!job.start()) {
             throw IllegalStateException("job could not be started")
         }
-
         val attributes = job.info.attributes
         val rollType = PrinterSpecs.rollTypeOf(attributes?.resolution?.id)
         val mediaId = attributes?.mediaSize?.id
         val dotsWidth = PrinterSpecs.dotsFor(mediaId)
         val density = PrinterRegistry.loadDensity(context)
+        android.util.Log.i(
+            TAG,
+            "job iniciado; resolution=${attributes?.resolution?.id} media=${attributes?.mediaSize?.id} copies=${job.info.copies} dots=$dotsWidth density=$density"
+        )
 
         val document = job.document.getData()
             ?: throw IllegalStateException("job document is unavailable")
@@ -151,6 +157,10 @@ class PrintJobProcessor(
         if (source.width == targetWidth) return source
         val targetHeight = (source.height.toLong() * targetWidth / source.width).toInt().coerceAtLeast(1)
         return Bitmap.createScaledBitmap(source, targetWidth, targetHeight, true)
+    }
+
+    companion object {
+        private const val TAG = "ORGBRO_X3"
     }
 
     private fun toGrayscale(bitmap: Bitmap): GrayscaleImage {

@@ -7,6 +7,7 @@ import android.print.PrinterId
 import android.print.PrinterInfo
 import android.printservice.PrintService
 import android.printservice.PrinterDiscoverySession
+import android.util.Log
 import com.orgbro.x3.print.pairing.PairingActivity
 import com.orgbro.x3.print.pairing.PrinterRegistry
 import com.orgbro.x3.print.R
@@ -18,7 +19,16 @@ class X3DiscoverySession(
     private val registry = PrinterRegistry(service)
 
     override fun onStartPrinterDiscovery(priorityList: List<PrinterId>) {
-        trackedPrinter()?.let { addPrinters(listOf(it)) }
+        Log.i(TAG, "onStartPrinterDiscovery (prioridad=${priorityList.size})")
+        try {
+            trackedPrinter()?.let {
+                Log.i(TAG, "añadiendo impresora: ${it.name} estado=${it.status}")
+                addPrinters(listOf(it))
+            } ?: Log.w(TAG, "trackedPrinter() devolvió null")
+        } catch (e: Exception) {
+            Log.e(TAG, "excepción en onStartPrinterDiscovery", e)
+            throw e
+        }
     }
 
     override fun onStopPrinterDiscovery() {
@@ -26,6 +36,7 @@ class X3DiscoverySession(
     }
 
     override fun onValidatePrinters(printerIds: List<PrinterId>) {
+        Log.i(TAG, "onValidatePrinters (${printerIds.size})")
         val tracked = trackedPrinter()
         if (tracked != null && printerIds.any { it == tracked.id }) {
             addPrinters(listOf(tracked))
@@ -93,6 +104,7 @@ class X3DiscoverySession(
     }
 
     companion object {
+        const val TAG = "ORGBRO_X3"
         const val PRINTER_LOCAL_ID = "orgbro_x3_ble"
     }
 }
