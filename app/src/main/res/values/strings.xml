@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ORGBRO X3 Print</string>
+    <string name="printer_name">ORGBRO X3 (BLE)</string>
+    <string name="printer_description">Impresora térmica ORGBRO X3 vía Bluetooth Low Energy</string>
+    <string name="pair_button">Asociar impresora ORGBRO X3</string>
+    <string name="density_label">Densidad (0–255)</string>
+    <string name="status_waiting_permissions">Concede permisos de Bluetooth para continuar</string>
+    <string name="status_associating">Esperando selección del dispositivo…</string>
+    <string name="status_associated">Impresora asociada: %1$s</string>
+    <string name="status_association_failed">Asociación fallida: %1$s</string>
+    <string name="status_saved">Densidad guardada</string>
+</resources>
