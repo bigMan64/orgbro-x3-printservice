@@ -37,9 +37,6 @@ hará falta un flavor nuevo en `:app` con su propio manifiesto y capa de permiso
 
 ## Compilación
 
-CI: cada push/PR a `main` ejecuta `.github/workflows/build.yml`, que corre los
-tests y publica el APK debug como artefacto (`app-debug`) en GitHub Actions.
-
 Requisitos: JDK 17+ y Android SDK con `platforms;android-36` y `build-tools;36.0.0`
 (Gradle 8.14.2 se descarga solo vía wrapper).
 
@@ -73,11 +70,15 @@ con Android anterior a 16 (`minSdk 36`).
 ## Puesta en marcha con la impresora
 
 1. Abre **ORGBRO X3 Print** (app lanzadera) y concede los permisos de Bluetooth.
-2. Pulsa **Asociar impresora ORGBRO X3**: se abre el diálogo de
-   `CompanionDeviceManager`, filtra dispositivos BLE que anuncien el servicio
-   `fff0` (nombre `ORGBRO`). Elige la X3: la asociación se guarda y la
-   reconexión posterior es automática (por trabajo de impresión, con 3
-   intentos y backoff exponencial).
+2. Asocia la impresora por cualquiera de estas vías:
+   - **Asociar impresora**: abre el diálogo de `CompanionDeviceManager`; muestra
+     los dispositivos BLE cercanos cuyo nombre contenga `X3` u `ORGBRO`
+     (sin exigir el servicio `fff0` en el anuncio).
+   - **Usar un dispositivo ya emparejado**: si la impresora ya está emparejada
+     en el sistema, se puede seleccionar directamente de esa lista (no requiere
+     CDM).
+   La asociación se guarda y la reconexión posterior es automática (por trabajo
+   de impresión, con 3 intentos y backoff exponencial).
 3. Ajusta la **densidad** (0–255, por defecto 128) en la misma pantalla.
 4. En **Ajustes del sistema → Impresión** (o desde cualquier app → Imprimir),
    activa el servicio **ORGBRO X3 Print**: la impresora aparecerá como
@@ -87,6 +88,20 @@ con Android anterior a 16 (`minSdk 36`).
    - **Tipo de rollo**: `Rollo (papel térmico)` o `Etiqueta (sticker)`
      (ver nota sobre `rollType` más abajo).
    - **Copias**: las gestiona el panel del sistema y se aplican por página.
+
+### Diagnóstico de descubrimiento
+
+El botón **Diagnóstico: ver anuncios BLE** hace un escaneo sin filtros durante
+15 s y muestra en pantalla nombre, MAC, RSSI y UUIDs anunciados de todo lo que
+emite cerca. Útil cuando el diálogo de asociación no encuentra la impresora:
+
+- Si la impresora **no aparece** con el teléfono sin conexión a ella: no está
+  en modo advertising (o el teléfono la mantiene conectada, lo que silencia su
+  emisor).
+- Si aparece **con otros UUIDs** distintos de `0000fff0-…`: el servicio real
+  difiere del esperado; indícalo para ajustar `BleUuids`.
+- Si aparece con un **nombre distinto** a `X3`/`ORGBRO`, usa la asociación por
+  dispositivos emparejados.
 
 ### Pasos de prueba sugeridos
 

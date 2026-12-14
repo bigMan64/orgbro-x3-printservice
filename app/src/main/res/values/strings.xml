@@ -3,7 +3,9 @@
     <string name="app_name">ORGBRO X3 Print</string>
     <string name="printer_name">ORGBRO X3 (BLE)</string>
     <string name="printer_description">Impresora térmica ORGBRO X3 vía Bluetooth Low Energy</string>
-    <string name="pair_button">Asociar impresora ORGBRO X3</string>
+    <string name="pair_button">Asociar impresora (busca X3 / ORGBRO cerca)</string>
+    <string name="bonded_button">Usar un dispositivo ya emparejado</string>
+    <string name="diagnostic_button">Diagnóstico: ver anuncios BLE (15 s)</string>
     <string name="density_label">Densidad (0–255)</string>
     <string name="status_waiting_permissions">Concede permisos de Bluetooth para continuar</string>
     <string name="status_associating">Esperando selección del dispositivo…</string>
